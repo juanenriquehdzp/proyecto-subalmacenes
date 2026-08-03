@@ -1,0 +1,33 @@
+SELECT
+    CEDIS   =   'CEDIS LEON',
+    ED.TIENDA,
+    LTRIM(RTRIM(S.ID_SUCURSAL)) ALMACEN,
+    ED.ARTICULO,
+    SUM(ED.ENTRADA-ED.SALIDA) EXISTENCIA
+FROM
+    EXISTENCIASDET(NOLOCK) ED
+    JOIN ARTICULOS(NOLOCK) A
+        ON  ED.articulo =   A.articulo
+    JOIN    SUCURSALES(NOLOCK)  S
+        ON  ED.tienda   =   S.clave
+        AND S.id_empresa    =   'BHERMANOS'
+
+
+WHERE
+    ED.TIENDA IN(
+    '0093'
+    )
+    AND A.MARCA NOT IN(
+        'JAVAS','ETQ','PINES'
+        )
+
+GROUP BY
+    ED.TIENDA,
+    S.ID_SUCURSAL,
+    ED.ARTICULO
+
+HAVING
+    SUM(ED.ENTRADA-ED.SALIDA)<>0
+
+ORDER BY
+    CEDIS, ED.TIENDA, ED.ARTICULO
