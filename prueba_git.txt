@@ -1,0 +1,6 @@
+Este es mi primer cambio utilizando Git.
+
+Fecha: 03/08/2026
+
+Objetivo:
+Aprender el flujo completo de Git y GitHub.
