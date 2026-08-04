@@ -25,3 +25,7 @@ Pandas
 SQL Server
 SQLAlchemy
 OpenPyXL
+
+## Nota
+
+Repositorio creado para aprender Git y GitHub
