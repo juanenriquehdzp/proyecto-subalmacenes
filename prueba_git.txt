@@ -4,3 +4,7 @@ Fecha: 03/08/2026
 
 Objetivo:
 Aprender el flujo completo de Git y GitHub.
+
+Esta línea fue agregada después del primer push.
+
+Línea número 2 para practicar Git.
