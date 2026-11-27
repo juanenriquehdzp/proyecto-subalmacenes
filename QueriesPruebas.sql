@@ -1,0 +1,28 @@
+SELECT
+F.NOM_RUBRO,
+PV.NOMBRE,
+A.MARCA,
+SUM(ENTRADA-SALIDA) EXISTENCIA
+FROM
+    EXISTENCIASDET(NOLOCK)  ED 
+    LEFT JOIN ARTICULOS(NOLOCK) A 
+        ON  ED.articulo =   A.articulo
+
+    LEFT JOIN familias_leo(NOLOCK)  F 
+        ON  A.familia       =   F.familia
+
+    LEFT JOIN PROVEEDORES(NOLOCK) PV 
+        ON  CAST(A.CLAVE3 AS VARCHAR(4))    =   CAST(PV.PROVEEDOR AS VARCHAR(4))
+    
+
+WHERE
+tienda='0093'
+AND F.nom_rubro =   'PERFUMERIA'
+
+GROUP BY
+    F.nom_rubro,
+    PV.nombre,
+    A.MARCA
+
+HAVING
+    SUM(ENTRADA-SALIDA)<>0

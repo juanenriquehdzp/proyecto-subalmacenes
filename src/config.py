@@ -23,7 +23,7 @@ CONEXIONES  =   {
     }
 ,
     'vta_empleado_viscoi':{
-        'server': '172.20.1.125',
+        'server': '172.20.1.147',
         'database': 'VISCOI',
         'username': os.getenv('BD_USER_VTAEMPL'),
         'password': os.getenv('DB_PASS_VTAEMPL'),
